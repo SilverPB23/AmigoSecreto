@@ -83,9 +83,10 @@
       const globo = document.createElement("button");
       globo.type = "button";
       globo.className = "globo";
+      globo.dataset.indice = String(indice);
       globo.style.setProperty("--cor-globo", pessoa.cor);
       globo.style.setProperty("--salto", `${Math.round((Math.random() - .5) * 150)}px`);
-      globo.style.setProperty("--atraso", `${posicao * 65}ms`);
+      globo.style.setProperty("--atraso", `${posicao * 32}ms`);
       globo.setAttribute("aria-label", `Globo de ${pessoa.nome}`);
       const cordao = document.createElement("span"); cordao.className = "cordao"; cordao.setAttribute("aria-hidden", "true");
       const esfera = avatar(pessoa, "esfera"); esfera.setAttribute("aria-hidden", "true");
@@ -184,6 +185,44 @@
     return sorteados;
   }
 
+  function animarGlobosNaOrdem() {
+    const painel = $("globos");
+    const posicoes = new Map([...painel.querySelectorAll(".globo")].map(globo => [globo.dataset.indice, globo.getBoundingClientRect()]));
+    renderizarGlobos(estado.ordem);
+    painel.classList.add("ordenado");
+    if (reduzirMovimento) return 0;
+    painel.querySelectorAll(".globo").forEach(globo => {
+      const antes = posicoes.get(globo.dataset.indice);
+      const depois = globo.getBoundingClientRect();
+      const x = antes.left - depois.left, y = antes.top - depois.top;
+      if (x || y) globo.animate(
+        [{ transform: `translate(${x}px,${y}px)` }, { transform: "translate(0,0)" }],
+        { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" }
+      );
+    });
+    return 520;
+  }
+
+  function chamarPrimeiraPessoa() {
+    const globos = $("globos");
+    globos.classList.add("chamando");
+    const escolhido = globos.querySelector(`[data-indice="${estado.ordem[0]}"]`);
+    escolhido.classList.add("chamado");
+    setTimeout(() => {
+      globos.classList.remove("ordenado", "chamando");
+      escolhido.classList.remove("chamado");
+      $("sortear-ordem").disabled = false;
+      $("sortear-ordem").textContent = "Sortear a ordem";
+      atualizarPresente();
+      mostrar("presente");
+      const telaPresente = $("tela-presente");
+      telaPresente.classList.remove("entrada");
+      void telaPresente.offsetWidth;
+      telaPresente.classList.add("entrada");
+      telaPresente.addEventListener("animationend", () => telaPresente.classList.remove("entrada"), { once: true });
+    }, reduzirMovimento ? 0 : 720);
+  }
+
   function sortearOrdem() {
     const erro = validar();
     if (erro) { mostrarErro(erro); return; }
@@ -194,11 +233,8 @@
     $("sortear-ordem").disabled = true;
     $("sortear-ordem").textContent = "Embaralhando...";
     renderizarGlobos(estado.participantes.map((_, i) => i), true);
-    setTimeout(() => {
-      renderizarGlobos(estado.ordem);
-      $("globos").classList.add("ordenado");
-      setTimeout(() => { $("sortear-ordem").disabled = false; $("sortear-ordem").textContent = "Sortear a ordem"; atualizarPresente(); mostrar("presente"); }, reduzirMovimento ? 0 : 650);
-    }, reduzirMovimento ? 0 : 720);
+    const duracaoEmbaralhamento = 680 + Math.max(0, estado.participantes.length - 1) * 32;
+    setTimeout(() => setTimeout(chamarPrimeiraPessoa, animarGlobosNaOrdem()), reduzirMovimento ? 0 : duracaoEmbaralhamento);
   }
 
   function atualizarPresente() {

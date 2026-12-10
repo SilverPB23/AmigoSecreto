@@ -1,4 +1,4 @@
-# Amigo Secreto da Família
+# Amigo secreto da família
 
 Um sorteio para fazer em um único celular, com uma revelação privada por vez. A tela foi desenhada para celular, com tema natalino em verde-pinheiro, creme e dourado.
 

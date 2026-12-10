@@ -8,6 +8,11 @@
 @keyframes repouso { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
 .ordenando .globo { animation: alinhar .68s cubic-bezier(.22,.76,.25,1) both; animation-delay: var(--atraso); }
 @keyframes alinhar { 0% { opacity: .55; transform: translateX(var(--salto)) translateY(14px) scale(.88); } 55% { opacity: 1; transform: translateX(calc(var(--salto) * -.14)) translateY(-8px) scale(1.06); } 100% { opacity: 1; transform: translate(0) scale(1); } }
+.globos.chamando .globo:not(.chamado) { opacity: .28; transform: scale(.88); transition: opacity .38s ease,transform .38s ease; }
+.globos.chamando .globo.chamado { z-index: 5; animation: chamar-pessoa .72s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes chamar-pessoa { 0% { opacity: 1; transform: translateY(0) scale(1); } 45% { opacity: 1; transform: translateY(-18px) scale(1.28); } 100% { opacity: 0; transform: translateY(-36px) scale(1.5); } }
+.tela-presente.entrada { animation: entrar-presente .48s cubic-bezier(.2,.72,.25,1) both; }
+@keyframes entrar-presente { from { opacity: 0; transform: translateY(22px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .aberto .laco.esq { animation: laco-esq .55s ease-in forwards; }
 .aberto .laco.dir { animation: laco-dir .55s ease-in forwards; }
 .aberto .tampa { animation: tampa-salta .55s cubic-bezier(.2,.7,.3,1) forwards; }
@@ -25,6 +30,6 @@
 @keyframes abrir-cortina { from { transform: scaleY(1); } to { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) {
   .festao i,.globo .esfera { animation: none !important; }
-  .botao-principal,.progresso-topo i,.presente,.tampa,.laco,.carta,.carta-giro,.cortina,.numero-globo,.globo { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .botao-principal,.progresso-topo i,.presente,.tampa,.laco,.carta,.carta-giro,.cortina,.numero-globo,.globo,.tela-presente.entrada,.globos.chamando .globo:not(.chamado) { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .clarao { animation: none !important; }
 }
