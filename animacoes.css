@@ -3,6 +3,7 @@
 .festao i { width: 8px; height: 11px; border-radius: 48% 48% 45% 45%; background: var(--lampada); opacity: .35; animation: pisca 2.4s ease-in-out infinite; animation-delay: var(--atraso); }
 @keyframes pisca { 0%,100% { opacity: .35; box-shadow: none; } 50% { opacity: 1; box-shadow: 0 0 13px 3px var(--lampada); } }
 .luzes-finais .festao i { animation-duration: 3.6s; }
+.segurando .presente { transition: none !important; }
 .globos:not(.ordenando) .esfera { animation: repouso 3.4s ease-in-out infinite; animation-delay: calc(var(--atraso) * -1); }
 @keyframes repouso { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
 .ordenando .globo { animation: alinhar .68s cubic-bezier(.22,.76,.25,1) both; animation-delay: var(--atraso); }
@@ -15,8 +16,8 @@
 @keyframes tampa-salta { to { opacity: 0; transform: translate(56px,-175px) rotate(37deg); } }
 .aberto .clarao { animation: clarao .7s ease-out both; }
 @keyframes clarao { 18% { opacity: .96; } 100% { opacity: 0; transform: scale(13); } }
-.subiu .carta { visibility: visible; opacity: 1; transform: translateY(0) scale(1); transition: transform .7s cubic-bezier(.25,1.35,.45,1),opacity .35s ease,visibility .7s; }
-.subiu .presente { transform: translateY(88px) scale(.72); opacity: 0; transition: transform .7s cubic-bezier(.3,.8,.3,1),opacity .6s ease; }
+.subiu .carta { visibility: visible; opacity: 1; transform: translateY(0) scale(1); }
+.subiu .presente { transform: translateY(88px) scale(.72); opacity: 0; }
 .virou .carta-giro { transform: rotateY(180deg); transition: transform .8s cubic-bezier(.2,.72,.25,1); }
 .cortina.cobrindo { visibility: visible; animation: cobrir .43s ease-in both; transform-origin: top; }
 .cortina.abrindo { visibility: visible; animation: abrir-cortina .44s ease-out both; transform-origin: bottom; }

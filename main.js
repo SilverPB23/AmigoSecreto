@@ -27,7 +27,7 @@
   }
 
   let estado = carregar();
-  let inicio = null, quadro = 0, ultimoSom = 0, fechando = false, prontoFechar = false, cliqueComecouAberto = false, houveSegurada = false, audio, saida;
+  let inicio = null, quadro = 0, fechando = false, prontoFechar = false, cliqueComecouAberto = false, houveSegurada = false;
   const esperas = [];
 
   function guardar() {
@@ -205,7 +205,6 @@
     const doadorIndice = estado.ordem[estado.vez];
     const pessoa = estado.participantes[doadorIndice];
     const sorteado = estado.participantes[estado.sorteados[doadorIndice]];
-    $("nome-da-vez").textContent = pessoa.nome;
     $("indicador-vez").textContent = `PESSOA ${estado.vez + 1} DE ${estado.participantes.length}`;
     $("titulo-presente").textContent = `${pessoa.nome}, seu presente chegou`;
     document.documentElement.style.setProperty("--cor-vez", pessoa.cor);
@@ -214,7 +213,7 @@
     const avatarSorteado = $("avatar-sorteado"); avatarSorteado.replaceChildren();
     const inicial = document.createElement("span"); inicial.textContent = nomeCurto(sorteado.nome); avatarSorteado.append(inicial);
     if (sorteado.foto) { const img = document.createElement("img"); img.src = sorteado.foto; img.alt = `Foto de ${sorteado.nome}`; avatarSorteado.append(img); }
-    $("dica").innerHTML = `Passe o celular para <strong id="nome-da-vez"></strong>.<br>Segure o botão para abrir o presente.`;
+    $("dica").innerHTML = `Passe o celular para <strong></strong>.<br>Segure o botão para abrir o presente.`;
     $("dica").querySelector("strong").textContent = pessoa.nome;
     $("progresso-topo").setAttribute("aria-label", `Pessoa ${estado.vez + 1} de ${estado.participantes.length}`);
     atualizarProgresso();
@@ -227,6 +226,7 @@
     const palco = $("palco"), botao = $("botao-presente");
     palco.classList.remove("aberto", "subiu", "virou");
     palco.style.setProperty("--progresso", 0); botao.style.setProperty("--progresso", 0);
+    palco.classList.remove("segurando");
     $("presente").style.transform = "";
     botao.disabled = false; botao.querySelector("span").textContent = "Segure para abrir";
     prontoFechar = false; inicio = null;
@@ -240,33 +240,12 @@
     prontoFechar = true;
   }
 
-  function sons() {
-    if (!audio) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audio = new AC(); saida = audio.createGain(); saida.gain.value = $("som").getAttribute("aria-pressed") === "true" ? 0 : .55; saida.connect(audio.destination);
-    }
-    if (audio.state === "suspended") audio.resume();
-  }
-
-  function nota(freq, atraso = 0, duracao = .16, volume = .08, tipo = "sine") {
-    if (!audio || !saida) return;
-    const t = audio.currentTime + atraso, oscilador = audio.createOscillator(), ganho = audio.createGain();
-    oscilador.type = tipo; oscilador.frequency.setValueAtTime(freq, t);
-    ganho.gain.setValueAtTime(.0001, t); ganho.gain.exponentialRampToValueAtTime(volume, t + .012); ganho.gain.exponentialRampToValueAtTime(.0001, t + duracao);
-    oscilador.connect(ganho).connect(saida); oscilador.start(t); oscilador.stop(t + duracao + .03);
-  }
-
-  function somChacoalho(p) { nota(180 + p * 470, 0, .08, .035 + p * .045, "triangle"); }
-  function somAbertura() { nota(165, 0, .2, .22, "square"); nota(330, .04, .22, .12, "triangle"); }
-  function somSininho() { [1319,1568,2093,2637].forEach((f,i) => { nota(f, i * .11, .65, .1); nota(f * 2.01, i * .11, .32, .035); }); }
-
-  const raiz = document.documentElement.style;
   function progresso(p) { $("botao-presente").style.setProperty("--progresso", p); $("palco").style.setProperty("--progresso", p); }
 
   function iniciarSegurada() {
     if (inicio !== null || estado.revelou || fechando) return;
-    sons(); inicio = performance.now(); quadro = requestAnimationFrame(tremer);
+    $("palco").classList.add("segurando");
+    inicio = performance.now(); quadro = requestAnimationFrame(tremer);
   }
 
   function tremer(agora) {
@@ -274,28 +253,28 @@
     const p = Math.min((agora - inicio) / TEMPO_SEGURAR, 1);
     progresso(p);
     if (!reduzirMovimento) $("presente").style.transform = `rotate(${Math.sin(agora / 28) * p * 6}deg) scale(${1 + p * .06})`;
-    if (agora - ultimoSom > 220 - p * 140) { somChacoalho(p); ultimoSom = agora; }
     if (p < 1) quadro = requestAnimationFrame(tremer); else abrirPresente();
   }
 
   function soltar() {
     if (inicio === null || estado.revelou) return;
-    cancelAnimationFrame(quadro); inicio = null; progresso(0); $("presente").style.transform = "";
+    cancelAnimationFrame(quadro); inicio = null; progresso(0); $("presente").style.transform = ""; $("palco").classList.remove("segurando");
   }
 
   function abrirPresente() {
     estado.revelou = true; estado.fase = "presente"; guardar(); inicio = null;
+    $("palco").classList.remove("segurando");
     $("presente").style.transform = "";
-    $("palco").classList.add("aberto"); somAbertura();
+    $("palco").classList.add("aberto");
     if (navigator.vibrate) navigator.vibrate(55);
     $("botao-presente").disabled = true; $("dica").textContent = "O segredo é só seu. Guarde com carinho!";
     if (reduzirMovimento) {
-      $("palco").classList.add("subiu", "virou"); somSininho();
+      $("palco").classList.add("subiu", "virou");
       $("botao-presente").disabled = false; progresso(0); $("botao-presente").querySelector("span").textContent = "Fechar presente"; prontoFechar = true;
       return;
     }
     esperas.push(setTimeout(() => $("palco").classList.add("subiu"), 350));
-    esperas.push(setTimeout(() => { $("palco").classList.add("virou"); somSininho(); confete(); }, 1100));
+    esperas.push(setTimeout(() => { $("palco").classList.add("virou"); confete(); }, 1100));
     esperas.push(setTimeout(() => { $("botao-presente").disabled = false; progresso(0); $("botao-presente").querySelector("span").textContent = "Fechar presente"; prontoFechar = true; }, 1900));
   }
 
@@ -313,9 +292,14 @@
     fechando = true; prontoFechar = false;
     $("botao-presente").disabled = true; $("botao-presente").querySelector("span").textContent = "Fechando...";
     $("palco").classList.remove("virou");
-    setTimeout(() => $("palco").classList.remove("subiu"), 120);
-    setTimeout(() => $("palco").classList.remove("aberto"), 550);
-    setTimeout(passarCelular, 790);
+    if (reduzirMovimento) {
+      $("palco").classList.remove("subiu", "aberto");
+      passarCelular();
+      return;
+    }
+    setTimeout(() => $("palco").classList.remove("subiu"), 800);
+    setTimeout(() => $("palco").classList.remove("aberto"), 1500);
+    setTimeout(passarCelular, 1760);
   }
 
   function passarCelular() {
@@ -347,14 +331,12 @@
     }));
   }
 
-  $("editar-nomes").addEventListener("click", () => { sons(); renderizarEdicao(); mostrar("edicao"); });
+  $("editar-nomes").addEventListener("click", () => { renderizarEdicao(); mostrar("edicao"); });
   $("voltar-inicio").addEventListener("click", () => { mostrar("inicio"); });
   $("adicionar").addEventListener("click", () => { if (estado.participantes.length >= LIMITE) return; estado.participantes.push({ ...padrao(), cor: CORES[estado.participantes.length % CORES.length] }); renderizarEdicao(); $("lista-participantes").lastElementChild.querySelector('input[type="text"]').focus(); });
   $("salvar-participantes").addEventListener("click", () => { const erro = validar(); if (erro) { $("titulo-edicao").textContent = erro; return; } estado.ordem = null; estado.sorteados = null; estado.vez = 0; estado.revelou = false; estado.fase = "inicio"; guardar(); renderizarGlobos(); $("titulo-edicao").textContent = "Quem vai participar?"; mostrar("inicio"); });
-  $("sortear-ordem").addEventListener("click", () => { sons(); sortearOrdem(); });
+  $("sortear-ordem").addEventListener("click", sortearOrdem);
   $("novo-sorteio").addEventListener("click", () => { estado.ordem = null; estado.sorteados = null; estado.vez = 0; estado.revelou = false; estado.fase = "inicio"; guardar(); renderizarGlobos(); atualizarProgresso(); mostrar("inicio"); });
-  $("som").addEventListener("click", evento => { sons(); const mudo = evento.currentTarget.getAttribute("aria-pressed") !== "true"; evento.currentTarget.setAttribute("aria-pressed", String(mudo)); evento.currentTarget.setAttribute("aria-label", mudo ? "Ativar sons" : "Silenciar sons"); evento.currentTarget.querySelector("span").textContent = mudo ? "Som desligado" : "Som ligado"; if (saida) saida.gain.setTargetAtTime(mudo ? 0 : .55, audio.currentTime, .025); });
-
   const botao = $("botao-presente");
   botao.addEventListener("pointerdown", evento => { cliqueComecouAberto = estado.revelou; houveSegurada = !estado.revelou; if (estado.revelou) return; evento.preventDefault(); botao.setPointerCapture(evento.pointerId); iniciarSegurada(); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(tipo => botao.addEventListener(tipo, soltar));

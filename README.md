@@ -18,6 +18,6 @@ Os nomes, fotos e resultados ficam apenas no navegador deste aparelho. Eles não
 
 ## Animações e acessibilidade
 
-Neve e luzes usam recursos nativos de canvas e CSS. O som é sintetizado com Web Audio após o primeiro toque. O botão de som permite silenciá-lo. Com `prefers-reduced-motion`, a neve e o pisca-pisca param e as transições ficam instantâneas.
+Neve, luzes e transições usam recursos nativos de canvas e CSS. O aplicativo não reproduz música nem efeitos sonoros. Com `prefers-reduced-motion`, a neve e o pisca-pisca param e as transições ficam instantâneas.
 
 HTML, CSS e JavaScript puros, sem bibliotecas ou serviços externos.
