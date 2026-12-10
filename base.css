@@ -1,22 +1,25 @@
 :root {
   color-scheme: dark;
-  --fundo: #123c32;
-  --fundo-profundo: #0b2b25;
-  --painel: #fffaf0;
-  --tinta: #18372f;
-  --suave: #c6ded4;
-  --dourado: #f7c968;
-  --dourado-escuro: #d6a843;
-  --vermelho: #bb514a;
-  --linha: #e9e1d3;
+  --fundo: #103b32;
+  --fundo-escuro: #0b2e28;
+  --creme: #fff7e9;
+  --tinta: #19382f;
+  --dourado: #ffc857;
+  --dourado-sombra: #c9902b;
+  --verde: #4cc76a;
+  --azul: #5aaef2;
+  --rosa: #f58fbb;
+  --vermelho: #e5484d;
+  --suave: #c8e0d6;
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
-html { min-width: 320px; min-height: 100%; background: var(--fundo-profundo); }
-body { min-height: 100vh; margin: 0; overflow-x: hidden; color: #fffaf0; background: radial-gradient(ellipse at 50% -12%, #28614e 0, var(--fundo) 46%, var(--fundo-profundo) 100%); }
+html { min-width: 320px; min-height: 100%; background: var(--fundo-escuro); }
+body { min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--creme); background: radial-gradient(ellipse at 50% 35%, #1a5545 0, var(--fundo) 58%, var(--fundo-escuro) 100%); }
 button, input { font: inherit; }
-button { cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 3px solid #e69b61; outline-offset: 3px; }
+button { border: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f8ae78; outline-offset: 3px; }
 button:disabled { cursor: not-allowed; opacity: .55; }
 [hidden] { display: none !important; }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }

@@ -1,22 +1,23 @@
-# Amigo Secreto
+# Amigo Secreto da Família
 
-Um sorteio de amigo secreto para usar em um único celular, reunindo as pessoas no mesmo lugar. Cada participante recebe o aparelho para ver seu resultado em particular.
+Um sorteio para fazer em um único celular, com uma revelação privada por vez. A tela foi desenhada para celular, com tema natalino em verde-pinheiro, creme e dourado.
 
 ## Como usar
 
-1. Abra `index.html` em um navegador moderno ou publique os arquivos em qualquer hospedagem estática.
-2. Cadastre de 3 a 20 participantes com nomes diferentes.
-3. Toque em **Fazer o sorteio** e passe o celular para a pessoa indicada.
-4. A pessoa toca em **Estou pronto**, vê quem tirou e fecha a revelação antes de passar o aparelho adiante.
+1. Abra `index.html` em um navegador moderno ou publique os arquivos em uma hospedagem estática.
+2. Use os participantes de exemplo ou edite a lista e, se quiser, escolha fotos neste aparelho.
+3. Toque em **Sortear a ordem** e passe o telefone para a pessoa indicada na tela.
+4. Segure **Segure para abrir** por 1,5 segundo. Soltar antes cancela a abertura.
+5. A pessoa fecha o presente depois de ver o resultado; a tela passa para o próximo participante.
 
-O sorteio garante que ninguém tire a si mesmo. A tela de passagem e a revelação atual são salvas no armazenamento local do navegador para permitir retomar a rodada se a página for fechada ou atualizada.
+O sorteio não atribui ninguém a si mesmo. Os nomes, fotos e resultados são guardados no armazenamento local do navegador e podem ser retomados se a página for fechada.
 
 ## Privacidade
 
-Os nomes e resultados ficam apenas no armazenamento local do navegador deste aparelho. Eles não são enviados a um servidor. Use **Começar um novo sorteio** para apagar os resultados anteriores e manter a lista de nomes, ou limpe os dados do site no navegador para apagar tudo.
+Os nomes, fotos e resultados ficam apenas no navegador deste aparelho. Eles não são enviados a um servidor nem fazem parte dos arquivos do repositório. Os nomes iniciais são genéricos; personalize-os no próprio telefone.
 
-Como todos usam o mesmo aparelho, cada participante deve conferir que está sozinho olhando para a tela antes de revelar o resultado.
+## Animações e acessibilidade
 
-## Tecnologia
+Neve e luzes usam recursos nativos de canvas e CSS. O som é sintetizado com Web Audio após o primeiro toque. O botão de som permite silenciá-lo. Com `prefers-reduced-motion`, a neve e o pisca-pisca param e as transições ficam instantâneas.
 
-HTML, CSS e JavaScript puros, sem dependências, conta ou serviço externo. O layout se adapta a telas pequenas e respeita a preferência do sistema por movimento reduzido.
+HTML, CSS e JavaScript puros, sem bibliotecas ou serviços externos.
