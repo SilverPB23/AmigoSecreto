@@ -1,0 +1,7 @@
+.festao { position: fixed; z-index: 0; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; height: 30px; padding: 5px 7%; border-top: 1px solid rgba(255,255,255,.2); pointer-events: none; }
+.festao::before { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.24); content: ""; }
+.festao span { color: var(--dourado); font-size: 15px; animation: brilho 3s ease-in-out infinite; }
+.festao span:nth-child(2n) { color: #e8a18a; animation-delay: .8s; }
+.festao span:nth-child(3n) { color: #a5d5b6; animation-delay: 1.5s; }
+@keyframes brilho { 0%, 100% { opacity: .5; transform: translateY(0); } 50% { opacity: 1; transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

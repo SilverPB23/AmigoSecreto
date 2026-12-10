@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c32">
+  <meta name="description" content="Faça o sorteio de amigo secreto em um só aparelho, com privacidade para cada participante.">
+  <title>Amigo Secreto</title>
+  <link rel="icon" href="assets/presente.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/telas.css">
+  <link rel="stylesheet" href="css/animacoes.css">
+</head>
+<body>
+  <div class="festao" aria-hidden="true"><span>✦</span><span>✳</span><span>✦</span><span>✳</span><span>✦</span></div>
+  <main class="app">
+    <header class="topo">
+      <div class="marca" aria-hidden="true">🎁</div>
+      <p class="sobretitulo">um momento especial</p>
+      <h1>Amigo Secreto</h1>
+      <p class="subtitulo">Um celular, todo mundo junto. Cada segredo fica só com quem precisa saber.</p>
+    </header>
+
+    <section id="tela-configuracao" class="cartao" aria-labelledby="titulo-configuracao">
+      <div class="cabecalho-cartao">
+        <span class="etapa">01</span>
+        <div><h2 id="titulo-configuracao">Quem vai participar?</h2><p>Adicione pelo menos 3 pessoas.</p></div>
+      </div>
+      <form id="form-participantes" novalidate>
+        <div id="lista-participantes" class="lista-participantes"></div>
+        <button id="adicionar" class="botao-secundario" type="button"><span aria-hidden="true">＋</span> Adicionar pessoa</button>
+        <p id="erro-configuracao" class="erro" role="alert" hidden></p>
+        <button id="sortear" class="botao-principal" type="submit">Fazer o sorteio <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="nota-privacidade"><span aria-hidden="true">🔒</span> Os nomes ficam salvos somente neste aparelho.</p>
+    </section>
+
+    <section id="tela-passagem" class="cartao cartao-fluxo" aria-labelledby="titulo-passagem" hidden>
+      <span class="etapa">SUA VEZ</span>
+      <div class="icone-fluxo" aria-hidden="true">📱</div>
+      <h2 id="titulo-passagem">Passe o celular para</h2>
+      <p id="nome-vez" class="nome-destaque"></p>
+      <p class="texto-fluxo">Confira se só essa pessoa está olhando antes de continuar.</p>
+      <div class="progresso"><span id="progresso-preenchido"></span></div>
+      <p id="contador" class="contador"></p>
+      <button id="mostrar-presente" class="botao-principal" type="button">Estou pronto <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="tela-revelacao" class="cartao cartao-fluxo" aria-labelledby="titulo-revelacao" hidden>
+      <span class="etapa">SEU AMIGO SECRETO</span>
+      <div class="selo-presente" aria-hidden="true">🎄</div>
+      <p class="texto-fluxo">Você tirou</p>
+      <h2 id="nome-sorteado" class="nome-revelado"></h2>
+      <p class="texto-fluxo segredo">Psiu... guarde segredo! 🤫</p>
+      <button id="fechar-revelacao" class="botao-principal" type="button">Fechar e passar o celular <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="tela-final" class="cartao cartao-fluxo" aria-labelledby="titulo-final" hidden>
+      <span class="etapa">SORTEIO CONCLUÍDO</span>
+      <div class="selo-presente" aria-hidden="true">✨</div>
+      <h2 id="titulo-final">Pronto. Agora é guardar segredo!</h2>
+      <p class="texto-fluxo">Todo mundo já descobriu quem tirou. Que comece a contagem para a troca de presentes.</p>
+      <button id="novo-sorteio" class="botao-secundario botao-largo" type="button">Começar um novo sorteio</button>
+    </section>
+
+    <footer><span aria-hidden="true">✦</span> Feito para compartilhar bons momentos <span aria-hidden="true">✦</span></footer>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
